@@ -8,7 +8,7 @@ import unittest
 from pathlib import Path
 
 DIAGRAMAS = Path(__file__).resolve().parent.parent / "diagramas"
-SOLUCOES = ("empresta_mais", "xepa_solidaria")
+SOLUCOES = ("empresta_mais", "xepa_solidaria", "olho_dagua")
 
 NO = re.compile(r"^  (\w+) \[label=<(.*)>\];$", re.MULTILINE)
 CELULA = re.compile(r"<TR><TD[^>]*>(.*?)</TD></TR>")
