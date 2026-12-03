@@ -1,8 +1,7 @@
 """Gera docs/entrega.pdf a partir de entrega.html e dos diagramas.
 
 Requer Google Chrome ou Chromium. Os diagramas usados são os PNGs
-exportados
-do draw.io.
+exportados do draw.io.
 
 Uso:
   python3 docs/gerar_pdf.py --nome "..." --matricula "..." --video "https://..."
