@@ -1,6 +1,8 @@
 """Gera docs/entrega.pdf a partir de entrega.html e dos diagramas.
 
-Requer Graphviz (dot) e Google Chrome ou Chromium.
+Requer Google Chrome ou Chromium. Os diagramas usados são os PNGs
+exportados
+do draw.io.
 
 Uso:
   python3 docs/gerar_pdf.py --nome "..." --matricula "..." --video "https://..."
@@ -26,8 +28,8 @@ def main() -> None:
     args = parser.parse_args()
 
     navegador = shutil.which("google-chrome") or shutil.which("chromium")
-    if not navegador or not shutil.which("dot"):
-        raise SystemExit("Instale o Graphviz e o Chrome ou Chromium.")
+    if not navegador:
+        raise SystemExit("Instale o Google Chrome ou o Chromium.")
 
     texto = (RAIZ / "docs" / "entrega.html").read_text(encoding="utf-8")
     video = "<b>[PENDENTE: inserir o link]</b>"
@@ -45,14 +47,7 @@ def main() -> None:
     destino = RAIZ / "docs" / "entrega.pdf"
     with tempfile.TemporaryDirectory() as pasta:
         for nome in DIAGRAMAS:
-            # SVG mantém o diagrama nítido ao ampliar o PDF.
-            subprocess.run(
-                [
-                    "dot", "-Tsvg", "-Gdpi=72", RAIZ / "diagramas" / f"{nome}.dot",
-                    "-o", Path(pasta) / f"{nome}.svg",
-                ],
-                check=True,
-            )
+            shutil.copy(RAIZ / "diagramas" / f"{nome}.png", pasta)
         pagina = Path(pasta) / "entrega.html"
         pagina.write_text(texto, encoding="utf-8")
         subprocess.run(

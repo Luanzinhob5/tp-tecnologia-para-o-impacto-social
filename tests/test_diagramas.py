@@ -5,31 +5,58 @@ import importlib
 import inspect
 import re
 import unittest
+import xml.etree.ElementTree as ET
 from pathlib import Path
 
 DIAGRAMAS = Path(__file__).resolve().parent.parent / "diagramas"
 SOLUCOES = ("empresta_mais", "xepa_solidaria", "olho_dagua")
 
-NO = re.compile(r"^  (\w+) \[label=<(.*)>\];$", re.MULTILINE)
-CELULA = re.compile(r"<TR><TD[^>]*>(.*?)</TD></TR>")
-HERANCA = re.compile(r"^  (\w+) -> (\w+) \[dir=back, arrowtail=empty", re.M)
+
+def ler_celulas(solucao: str) -> dict[str, ET.Element]:
+    """Devolve as células do arquivo .drawio indexadas pelo id."""
+    arvore = ET.parse(DIAGRAMAS / f"{solucao}.drawio")
+    return {c.get("id"): c for c in arvore.iter("mxCell")}
+
+
+def linhas(valor: str) -> list[str]:
+    """Separa o texto HTML de uma célula em linhas simples."""
+    partes = re.split(r"<br\s*/?>|</?div>", valor)
+    limpas = (re.sub(r"<[^>]+>", "", p) for p in partes)
+    return [html.unescape(p).strip() for p in limpas if p.strip()]
+
+
+def nome_da_classe(celula: ET.Element) -> str:
+    return linhas(celula.get("value"))[-1]
 
 
 def ler_diagrama(solucao: str) -> dict[str, tuple[list[str], list[str]]]:
     """Devolve {classe: (linhas de atributos, linhas de métodos)}."""
-    texto = (DIAGRAMAS / f"{solucao}.dot").read_text(encoding="utf-8")
+    celulas = ler_celulas(solucao)
     classes = {}
-    for nome, rotulo in NO.findall(texto):
-        _, atributos, metodos = CELULA.findall(rotulo)
-        classes[nome] = tuple(
-            [
-                html.unescape(linha).strip()
-                for linha in re.split(r"<BR[^>]*/>", bloco)
-                if linha.strip()
-            ]
-            for bloco in (atributos, metodos)
+    for ident, celula in celulas.items():
+        if not celula.get("style", "").startswith("swimlane"):
+            continue
+        atributos, metodos = (
+            linhas(c.get("value", ""))
+            for c in celulas.values()
+            if c.get("parent") == ident
+            and c.get("style").startswith("text")
         )
+        classes[nome_da_classe(celula)] = (atributos, metodos)
     return classes
+
+
+def ler_herancas(solucao: str) -> list[tuple[str, str]]:
+    """Pares (classe mãe, classe filha) das setas de herança."""
+    celulas = ler_celulas(solucao)
+    return [
+        (
+            nome_da_classe(celulas[c.get("target")]),
+            nome_da_classe(celulas[c.get("source")]),
+        )
+        for c in celulas.values()
+        if "endArrow=block;endFill=0" in c.get("style", "")
+    ]
 
 
 class TestDiagramas(unittest.TestCase):
@@ -48,10 +75,11 @@ class TestDiagramas(unittest.TestCase):
     def test_heranca(self) -> None:
         for solucao in SOLUCOES:
             modulo = importlib.import_module(f"{solucao}.models")
-            texto = (DIAGRAMAS / f"{solucao}.dot").read_text("utf-8")
-            for pai, filho in HERANCA.findall(texto):
+            herancas = ler_herancas(solucao)
+            self.assertTrue(herancas, solucao)
+            for mae, filha in herancas:
                 self.assertTrue(
-                    issubclass(getattr(modulo, filho), getattr(modulo, pai))
+                    issubclass(getattr(modulo, filha), getattr(modulo, mae))
                 )
 
     def _conferir_atributos(self, classe: type, linhas: list[str]) -> None:

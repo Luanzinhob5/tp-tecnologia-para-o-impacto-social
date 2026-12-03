@@ -1,4 +1,4 @@
-"""Classes da Xepa Solidária, conforme diagramas/xepa_solidaria.dot."""
+"""Classes da Xepa Solidária, conforme diagramas/xepa_solidaria.drawio."""
 
 from __future__ import annotations
 

@@ -1,4 +1,4 @@
-"""Classes do Empresta+, conforme diagramas/empresta_mais.dot."""
+"""Classes do Empresta+, conforme diagramas/empresta_mais.drawio."""
 
 from __future__ import annotations
 

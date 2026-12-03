@@ -1,4 +1,4 @@
-"""Classes do Olho d'Água, conforme diagramas/olho_dagua.dot."""
+"""Classes do Olho d'Água, conforme diagramas/olho_dagua.drawio."""
 
 from __future__ import annotations
 

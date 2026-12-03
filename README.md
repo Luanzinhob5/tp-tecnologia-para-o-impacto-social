@@ -105,16 +105,14 @@ comum/             exceções e funções de menu usadas pelas três soluções
 empresta_mais/     models.py (classes) e main.py (terminal)
 xepa_solidaria/    models.py e main.py
 olho_dagua/        models.py e main.py
-diagramas/         fontes .dot (Graphviz) e imagens .png
+diagramas/         fontes .drawio e imagens .png
 tests/             testes com unittest
 docs/              texto da entrega e roteiro do vídeo
 ```
 
-Para gerar uma imagem após editar um diagrama (requer Graphviz):
-
-```bash
-dot -Tpng diagramas/empresta_mais.dot -o diagramas/empresta_mais.png
-```
+Os diagramas são editados no [draw.io](https://app.diagrams.net). Após uma
+alteração, exporte novamente a imagem em **Arquivo > Exportar como > PNG**,
+com zoom de 200%, mantendo o mesmo nome.
 
 Sobre o encapsulamento em Python: o prefixo `_` e as `@property` somente de
 leitura indicam que o estado deve ser alterado pelos métodos da classe. É uma

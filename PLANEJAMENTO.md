@@ -99,7 +99,7 @@ tp-tecnologia-para-o-impacto-social/
 ├── xepa_solidaria/     main.py, models.py
 ├── olho_dagua/         main.py, models.py
 ├── tests/
-├── diagramas/          três .dot (Graphviz) e três .png
+├── diagramas/          três .drawio e três .png
 └── docs/               texto da entrega, PDF e roteiro do vídeo
 ```
 
@@ -108,7 +108,7 @@ tp-tecnologia-para-o-impacto-social/
 | # | Etapa | Pronto quando |
 | --- | --- | --- |
 | 1 | Aprovar temas e classes | As três soluções estão confirmadas |
-| 2 | Desenhar os diagramas (Graphviz) | Atributos, métodos, visibilidade e multiplicidades legíveis |
+| 2 | Desenhar os diagramas (`.drawio`) | Atributos, métodos, visibilidade e multiplicidades legíveis |
 | 3 | Implementar A | `python3 -m empresta_mais.main` percorre o fluxo completo e os testes passam |
 | 4 | Implementar B | Idem |
 | 5 | Implementar C | Idem |
