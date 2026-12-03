@@ -132,10 +132,16 @@ Fazer commits ao fim de cada etapa, para o histórico mostrar a evolução.
 
 Em cada solução, apontar onde estão herança, polimorfismo e encapsulamento.
 
-## 6. Pendências do aluno
+## 6. Andamento
 
-- Data de entrega (não aparece no enunciado).
-- Matrícula, para o cabeçalho do PDF.
-- Confirmar ou trocar os três temas.
+Etapas 1 a 7 concluídas. Das etapas 8 e 9, o texto, o gerador do PDF e o
+roteiro estão prontos.
+
+Pendências do aluno:
+
+- Confirmar a data de entrega (não aparece no enunciado).
+- Estudar o código, usando as perguntas de `docs/roteiro_video.md`.
 - Gravar e publicar o vídeo.
-- Estudar o código para saber explicá-lo, como o enunciado exige no uso de IA.
+- Gerar o PDF final com o link do vídeo:
+  `python3 docs/gerar_pdf.py --nome "..." --matricula "..." --video "..."`.
+- Conferir o PDF e enviar no AVA.

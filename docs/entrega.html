@@ -1,0 +1,188 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<title>Trabalho Prático: Tecnologia para o Impacto Social</title>
+<style>
+  @page { size: A4; margin: 18mm; }
+  @page diagrama { size: A4 landscape; margin: 10mm; }
+  body { font-family: Arial, Helvetica, sans-serif; font-size: 11pt;
+         line-height: 1.45; color: #111; margin: 0; }
+  h1 { font-size: 17pt; margin: 0 0 8px; }
+  h2 { font-size: 14pt; border-bottom: 2px solid #1d4ed8; margin: 0 0 8px; }
+  h3 { font-size: 11.5pt; margin: 12px 0 4px; }
+  p, ul { margin: 0 0 7px; }
+  header { border: 1px solid #999; padding: 10px 14px; margin-bottom: 16px; }
+  header p { margin: 2px 0; }
+  table { border-collapse: collapse; width: 100%; margin: 4px 0; }
+  th, td { border: 1px solid #999; padding: 4px 7px; text-align: left;
+           vertical-align: top; }
+  th { background: #dbeafe; }
+  code { font-size: 10pt; }
+  .solucao { break-before: page; }
+  .diagrama { page: diagrama; break-before: page; text-align: center; }
+  .diagrama img { max-width: 100%; max-height: 170mm; }
+</style>
+</head>
+<body>
+<header>
+  <h1>Trabalho Prático: Tecnologia para o Impacto Social</h1>
+  <p>Programação Orientada a Objetos | FAESA</p>
+  <p><b>Nome:</b> {{NOME}} &nbsp; <b>Matrícula:</b> {{MATRICULA}}</p>
+  <p><b>Repositório:</b> <a href="{{REPO}}">{{REPO}}</a></p>
+  <p><b>Vídeo:</b> {{VIDEO}}</p>
+</header>
+
+<p>Este trabalho apresenta três protótipos de software voltados a problemas de
+comunidades, modelados com Programação Orientada a Objetos e alinhados aos
+Objetivos de Desenvolvimento Sustentável (ODS) da ONU. Os três foram escritos
+em Python, funcionam no terminal e guardam os dados somente em memória.</p>
+
+<table>
+  <tr><th>Solução</th><th>Tema</th><th>ODS</th></tr>
+  <tr><td>Empresta+</td><td>Empréstimo de equipamentos de saúde</td>
+      <td>3, 10 e 12</td></tr>
+  <tr><td>Xepa Solidária</td><td>Redistribuição de alimentos de feiras</td>
+      <td>2 e 12</td></tr>
+  <tr><td>Olho d'Água</td><td>Ocorrências de água e saneamento</td>
+      <td>6 e 11</td></tr>
+</table>
+
+<section class="solucao">
+<h2>1. Empresta+</h2>
+<h3>Problema e ODS</h3>
+<p>Quem sai de uma cirurgia ou sofre um acidente pode precisar de cadeira de
+rodas, muleta ou cama hospitalar por algumas semanas. Para famílias de baixa
+renda a compra pesa no orçamento, enquanto equipamentos usados uma única vez
+ficam parados em outras casas.</p>
+<ul>
+  <li><b>ODS 3 (Saúde e bem-estar):</b> apoia a recuperação em casa.</li>
+  <li><b>ODS 10 (Redução das desigualdades):</b> dá acesso a quem não pode
+      comprar.</li>
+  <li><b>ODS 12 (Consumo e produção responsáveis):</b> reutiliza o que já foi
+      fabricado.</li>
+</ul>
+<h3>Descrição do sistema</h3>
+<p>Uma associação de bairro mantém o banco de equipamentos. <b>Usuários:</b>
+doadores, beneficiários e voluntários. A doação é registrada, o voluntário
+higieniza o item seguindo o protocolo do tipo, o beneficiário o recebe por um
+prazo e o devolve. O sistema mostra o que está disponível e o que está
+atrasado.</p>
+<ul>
+  <li><b>Social:</b> mais famílias atendidas com o mesmo acervo.</li>
+  <li><b>Econômica:</b> evita a compra ou o aluguel de um item temporário.</li>
+  <li><b>Ambiental:</b> prolonga a vida útil e reduz descarte.</li>
+</ul>
+<h3>Orientação a objetos</h3>
+<table>
+  <tr><th>Conceito</th><th>Aplicação</th></tr>
+  <tr><td>Herança</td><td><code>CadeiraDeRodas</code>, <code>Muleta</code> e
+      <code>CamaHospitalar</code> herdam da classe abstrata
+      <code>Equipamento</code>.</td></tr>
+  <tr><td>Polimorfismo</td><td><code>prazo_maximo_dias()</code>,
+      <code>protocolo_higienizacao()</code> e <code>detalhes()</code> respondem
+      conforme o tipo. O empréstimo valida o prazo sem saber qual subclasse
+      recebeu.</td></tr>
+  <tr><td>Encapsulamento</td><td>O status é um atributo interno, lido por
+      propriedade e alterado apenas por <code>emprestar()</code>,
+      <code>devolver()</code> e <code>liberar()</code>.</td></tr>
+  <tr><td>Relações</td><td>Composição: <code>Equipamento</code> e
+      <code>Higienizacao</code>; o banco e os empréstimos e cadastros que cria.
+      Agregação: o banco e os equipamentos. Associação: o empréstimo liga
+      equipamento e beneficiário.</td></tr>
+</table>
+</section>
+<section class="diagrama">
+  <img src="empresta_mais.svg" alt="Diagrama de classes do Empresta+">
+</section>
+
+<section class="solucao">
+<h2>2. Xepa Solidária</h2>
+<h3>Problema e ODS</h3>
+<p>No fim da feira sobram frutas, verduras e preparos ainda bons, que acabam no
+lixo por falta de quem os leve a tempo. Ao mesmo tempo, cozinhas comunitárias
+dependem de doações para servir refeições.</p>
+<ul>
+  <li><b>ODS 2 (Fome zero e agricultura sustentável):</b> leva alimento a quem
+      precisa.</li>
+  <li><b>ODS 12 (Consumo e produção responsáveis):</b> reduz o
+      desperdício.</li>
+</ul>
+<h3>Descrição do sistema</h3>
+<p><b>Usuários:</b> feirantes, cozinhas comunitárias e voluntários. O feirante
+registra o excedente, a cozinha reserva a quantidade que consegue usar, um
+voluntário com veículo adequado transporta e a entrega é confirmada. Os lotes
+mais próximos de vencer aparecem primeiro, e o painel mostra o impacto de cada
+participante.</p>
+<ul>
+  <li><b>Social:</b> reforça a alimentação e aproxima comércio e
+      comunidade.</li>
+  <li><b>Econômica:</b> reduz o custo das cozinhas e o descarte do
+      feirante.</li>
+  <li><b>Ambiental:</b> menos resíduo orgânico enviado a aterros.</li>
+</ul>
+<h3>Orientação a objetos</h3>
+<table>
+  <tr><th>Conceito</th><th>Aplicação</th></tr>
+  <tr><td>Herança</td><td><code>Feirante</code>,
+      <code>CozinhaComunitaria</code> e <code>Voluntario</code> herdam de
+      <code>Usuario</code>; <code>Hortifruti</code> e <code>Preparado</code>,
+      de <code>Alimento</code>.</td></tr>
+  <tr><td>Polimorfismo</td><td><code>resumo_painel()</code> muda conforme o
+      perfil; <code>horas_ate_vencer()</code> e <code>orientacao()</code>
+      mudam conforme o alimento.</td></tr>
+  <tr><td>Encapsulamento</td><td>O peso disponível só muda por
+      <code>retirar()</code> e <code>estornar()</code>, que impedem valores
+      negativos ou acima do total.</td></tr>
+  <tr><td>Relações</td><td>Composição: a central cria lotes e reservas.
+      Agregação: a central e os usuários; o lote e o alimento. Associação: a
+      reserva liga lote, cozinha e voluntário.</td></tr>
+</table>
+</section>
+<section class="diagrama">
+  <img src="xepa_solidaria.svg" alt="Diagrama de classes da Xepa Solidária">
+</section>
+
+<section class="solucao">
+<h2>3. Olho d'Água</h2>
+<h3>Problema e ODS</h3>
+<p>Em comunidades carentes, vazamentos, esgoto a céu aberto e interrupções de
+água demoram a ser resolvidos. Sem registro, o morador não consegue acompanhar
+nem cobrar, e a manutenção não sabe o que é mais urgente.</p>
+<ul>
+  <li><b>ODS 6 (Água potável e saneamento):</b> reduz perdas e riscos
+      sanitários.</li>
+  <li><b>ODS 11 (Cidades e comunidades sustentáveis):</b> melhora o cuidado com
+      o território.</li>
+</ul>
+<h3>Descrição do sistema</h3>
+<p><b>Usuários:</b> moradores, equipes de manutenção e o gestor do serviço. O
+morador registra o problema e recebe um protocolo. A fila é ordenada pela
+prioridade, a equipe inicia e conclui o atendimento e cada passo fica no
+histórico. Ocorrências fora do prazo são destacadas.</p>
+<ul>
+  <li><b>Social:</b> dá voz e transparência ao morador.</li>
+  <li><b>Econômica:</b> direciona as equipes ao que é mais urgente.</li>
+  <li><b>Ambiental:</b> reduz desperdício de água e contaminação.</li>
+</ul>
+<h3>Orientação a objetos</h3>
+<table>
+  <tr><th>Conceito</th><th>Aplicação</th></tr>
+  <tr><td>Herança</td><td><code>Vazamento</code>, <code>EsgotoAberto</code> e
+      <code>FaltaDeAgua</code> herdam da classe abstrata
+      <code>Ocorrencia</code>.</td></tr>
+  <tr><td>Polimorfismo</td><td><code>calcular_prioridade()</code> e
+      <code>prazo_atendimento_horas()</code> têm regras próprias; a central
+      ordena a fila sem distinguir os tipos.</td></tr>
+  <tr><td>Encapsulamento</td><td>O status só avança na ordem aberta, em
+      atendimento e resolvida, sempre registrando o histórico.</td></tr>
+  <tr><td>Relações</td><td>Composição: a ocorrência cria localização e
+      histórico; a central cria os moradores. Agregação: a central, as equipes
+      e as ocorrências. Associação: a ocorrência com morador e equipe.</td></tr>
+</table>
+</section>
+<section class="diagrama">
+  <img src="olho_dagua.svg" alt="Diagrama de classes do Olho d'Água">
+</section>
+</body>
+</html>
