@@ -4,7 +4,7 @@ Requer Google Chrome ou Chromium. Os diagramas usados são os PNGs
 exportados do draw.io.
 
 Uso:
-  python3 docs/gerar_pdf.py --nome "..." --matricula "..." --video "https://..."
+  python3 docs/gerar_pdf.py --nome "..." --matricula "..." [--video "https://..."]
 """
 
 import argparse
@@ -31,10 +31,10 @@ def main() -> None:
         raise SystemExit("Instale o Google Chrome ou o Chromium.")
 
     texto = (RAIZ / "docs" / "entrega.html").read_text(encoding="utf-8")
-    video = "<b>[PENDENTE: inserir o link]</b>"
+    video = ""
     if args.video:
         link = html.escape(args.video)
-        video = f'<a href="{link}">{link}</a>'
+        video = f'<p><b>Vídeo:</b> <a href="{link}">{link}</a></p>'
     for marcador, valor in (
         ("NOME", html.escape(args.nome)),
         ("MATRICULA", html.escape(args.matricula)),
